@@ -1,0 +1,11 @@
+{$DOMAIN::80} {
+	encode zstd gzip
+
+	reverse_proxy app:8080 {
+		flush_interval -1
+	}
+}
+
+www.bar404.app {
+	redir https://bar404.app{uri} permanent
+}
